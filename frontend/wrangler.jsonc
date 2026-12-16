@@ -1,0 +1,12 @@
+// Cloudflare Workers config: serves the built site (dist/) as static assets, with no server code.
+// Cloudflare builds it on every push (Workers Builds): see "Deploy" in the README.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "bronca",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./dist",
+    // Any unknown path (such as /compte) loads the app, which then shows the right page.
+    "not_found_handling": "single-page-application"
+  }
+}
