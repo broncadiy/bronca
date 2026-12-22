@@ -146,3 +146,16 @@ a browser. If the API's address changes, update it in the workflow.
   Neon's free compute hours.
 - GitHub pauses scheduled workflows after 60 days without activity in the repository. The
   *Actions* tab has a button to enable them again.
+
+## License
+
+Copyright (C) 2026 BRONCA
+
+The source code is licensed under the GNU Affero General Public License v3.0; see
+[LICENSE](LICENSE).
+
+Under section 7(e) of that license, no rights are granted to use the name "Bronca" or its logo
+as a trademark. Modified versions must use a different name.
+
+Fanzines, texts, images and other published content are not covered by this license: they
+belong to their authors.
