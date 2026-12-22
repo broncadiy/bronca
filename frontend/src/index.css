@@ -3,15 +3,18 @@
  * the colours, fonts and spacing are variables, so a redesign starts here.
  */
 :root {
-  --bg: #f6f4ef;
-  --panel: #ffffff;
-  --raised: #efece5;
-  --border: #dcd7cc;
-  --text: #1c1b19;
-  --muted: #6b675f;
-  --accent: #1c1b19;
-  --on-accent: #ffffff;
-  --danger: #b3261e;
+  color-scheme: dark;
+  --bg: #000000;
+  --panel: #000000;
+  --raised: #262626;
+  --border: #6e6e6e;
+  --text: #ffffff;
+  --muted: #b0b0b0;
+  --accent: #ffffff;
+  --accent-hover: #cccccc;
+  --accent-pressed: #999999;
+  --on-accent: #000000;
+  --danger: #ffffff;
   --radius: 8px;
   font-family: system-ui, sans-serif;
   font-size: 15px;
@@ -27,7 +30,7 @@ h1, h2, h3 { margin: 0; line-height: 1.25; }
 h1 { font-size: 26px; }
 h2 { font-size: 19px; }
 h3 { font-size: 16px; }
-p { margin: 0; }
+p { margin: 0; overflow-wrap: anywhere; }
 a { color: inherit; }
 
 /* Layout */
@@ -35,7 +38,7 @@ a { color: inherit; }
 .brand { font-weight: 800; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; }
 .nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .nav a { text-decoration: none; color: var(--muted); }
-.nav a.active, .nav a:hover { color: var(--text); }
+.nav a.active { color: var(--text); }
 .main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 24px; }
 .footer { padding: 16px 24px; border-top: 1px solid var(--border); font-size: 12px; text-align: center; }
 .stack { display: flex; flex-direction: column; gap: 12px; }
@@ -47,7 +50,7 @@ a { color: inherit; }
 .center { text-align: center; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
-.error { color: var(--danger); }
+.error { color: var(--danger); font-weight: 700; }
 .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
 
@@ -63,9 +66,19 @@ button, .button {
 }
 button:disabled { opacity: 0.4; cursor: default; }
 button.ghost, .button.ghost { background: transparent; color: var(--text); border-color: var(--border); }
-button.ghost:hover:not(:disabled), .button.ghost:hover { border-color: var(--muted); }
 button.small { padding: 4px 10px; font-size: 13px; }
 [aria-invalid='true'] { border-color: var(--danger); }
+
+/* Hover and click feedback. Hover is for mice only: on touch screens it would stay on after a tap. */
+@media (hover: hover) {
+  a:hover { color: var(--text); }
+  button:hover:not(:disabled), .button:hover { background: var(--accent-hover); color: var(--on-accent); }
+  button.ghost:hover:not(:disabled), .button.ghost:hover { background: var(--raised); color: var(--text); }
+  select:hover:not(:disabled) { border-color: var(--text); }
+}
+a:active { opacity: 0.6; }
+button:active:not(:disabled), .button:active { background: var(--accent-pressed); opacity: 1; }
+button.ghost:active:not(:disabled), .button.ghost:active { background: var(--border); opacity: 1; }
 
 .spinner {
   width: 14px; height: 14px; margin-right: 8px; flex-shrink: 0;
@@ -102,4 +115,6 @@ th { font-size: 13px; color: var(--muted); font-weight: 600; }
 @media (max-width: 600px) {
   .header, .main { padding: 14px 16px; }
   .card { padding: 14px; }
+  /* iOS zooms the page in when a focused field has text smaller than 16px. */
+  input, select, textarea, label > input, label > select, label > textarea { font-size: 16px; }
 }
