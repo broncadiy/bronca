@@ -48,3 +48,12 @@ test('turn on two-factor authentication, log in with a code and reset the passwo
     await expect(page.getByRole('link', { name: username })).toBeVisible();
   });
 });
+
+test('logging out takes effect at once, even if the server is slow', async ({ page }) => {
+  const username = await signUp(page, 'surt');
+  await page.route('**/auth/logout', () => { /* Never answers. */ });
+  await page.getByRole('button', { name: 'Surt' }).click();
+  await page.goto('/login');
+  await expect(page.getByRole('button', { name: 'Entra' })).toBeVisible();
+  await expect(page.getByRole('link', { name: username })).toBeHidden();
+});
