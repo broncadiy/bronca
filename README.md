@@ -36,9 +36,9 @@ The frontend's API types are generated from the backend's OpenAPI schema
   non-commercial use only, and a shop is commercial even when payments happen offline.
   Cloudflare's free plan allows commercial use.
 - **Render's free tier sleeps** after 15 minutes without requests and takes about a minute to
-  wake up. An external ping keeps it awake (see [Keep the API awake](#keep-the-api-awake)).
+  wake up. A scheduled job keeps it awake (see [Keep the API awake](#keep-the-api-awake)).
 - **Neon's free plan** gives 1 GB of storage and 100 hours of compute a month per project. The
-  database sleeps when idle, which is why the keep-alive ping goes to `/health`, an endpoint
+  database sleeps when idle, which is why the keep-alive job opens `/health`, an endpoint
   that never touches the database.
 
 ## Accounts and roles
@@ -134,7 +134,15 @@ check, and the browser tests against the whole stack in Docker.
 
 ### Keep the API awake
 
-On cron-job.org (free), create a job that requests `https://<api>.onrender.com/health` every
-10 minutes, for example from 9:00 to 24:00. One service awake all month fits within Render's
-750 free hours. The ping must go to `/health`: any page that reads data would also keep the
-database awake and use up Neon's free compute hours.
+The workflow `.github/workflows/keep-alive.yml` opens `https://bronca-api.onrender.com/health`
+in headless Chrome every 10 minutes. It uses a browser because a service that Render has stopped
+answers plain requests with a 503 and stays stopped; it only starts when its waking page runs in
+a browser. If the API's address changes, update it in the workflow.
+
+- One service awake all month fits within Render's 750 free hours. A second one in the same
+  account wouldn't.
+- The repository has to stay public: GitHub Actions is free without a minute limit only there.
+- It must open `/health`: any page that reads data would also keep the database awake and use up
+  Neon's free compute hours.
+- GitHub pauses scheduled workflows after 60 days without activity in the repository. The
+  *Actions* tab has a button to enable them again.
