@@ -1,5 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import DataError
 
 from app.config import settings
 from app.routers import auth, users
@@ -14,6 +16,12 @@ app.add_middleware(
 )
 app.include_router(auth.router)
 app.include_router(users.router)
+
+
+@app.exception_handler(DataError)
+def invalid_data(_request: Request, _error: DataError) -> JSONResponse:
+    """Values PostgreSQL can't store, such as NUL characters or huge ids: the request's fault, not a crash."""
+    return JSONResponse({"detail": "Dades no vàlides"}, status.HTTP_422_UNPROCESSABLE_CONTENT)
 
 
 @app.get("/health")
